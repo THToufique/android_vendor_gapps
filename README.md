@@ -1,4 +1,4 @@
-# Minimal GMS Package
+# Gapps Package
 
 A minimal Google Mobile Services package containing NikGapps Core apps and essential Google apps.
 
@@ -26,15 +26,15 @@ A minimal Google Mobile Services package containing NikGapps Core apps and essen
 # Navigate to your ROM source root
 cd /path/to/rom/source
 
-# Clone this repository to vendor/gms_minimal
-git clone <repository-url> vendor/gms_minimal
+# Clone this repository to vendor/gapps
+git clone <repository-url> vendor/gapps
 ```
 
 ### Method 2: Manual copy
 
 ```bash
-# Copy the gms_minimal folder to your ROM's vendor directory
-cp -r gms_minimal /path/to/rom/source/vendor/
+# Copy the gapps folder to your ROM's vendor directory
+cp -r gapps /path/to/rom/source/vendor/
 ```
 
 ## Usage in Device Tree
@@ -42,8 +42,8 @@ cp -r gms_minimal /path/to/rom/source/vendor/
 Add the following line to your device tree makefile (e.g., `device.mk` or `device_vendor.mk`):
 
 ```makefile
-# Include Minimal GMS
-$(call inherit-product, vendor/gms_minimal/gms_minimal.mk)
+# Include Gapps
+$(call inherit-product, vendor/gapps/gapps.mk)
 ```
 
 ### Example device.mk
@@ -56,8 +56,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device
 $(call inherit-product, device/manufacturer/codename/device.mk)
 
-# Include Minimal GMS
-$(call inherit-product, vendor/gms_minimal/gms_minimal.mk)
+# Include Gapps
+$(call inherit-product, vendor/gapps/gapps.mk)
 
 # Device identifier
 PRODUCT_NAME := lineage_codename
@@ -70,8 +70,8 @@ PRODUCT_MANUFACTURER := Manufacturer
 ## Structure
 
 ```
-gms_minimal/
-├── gms_minimal.mk                    # Main makefile
+gapps/
+├── gapps.mk                    # Main makefile
 ├── README.md                         # This file
 ├── product/
 │   ├── packages/
